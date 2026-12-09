@@ -363,18 +363,20 @@ function prepare(){
 function sendMail(d){
   var body={"Proizvod":P[cur].name,"Ime":$("#name").value,"Telefon":$("#tel").value,"Adresa":$("#addr").value,"Koliko dugo":days+(days===1?" dan":" dana"),"Datum":selText(),"Dodaci":d.c.extras.join(", ")||"nema","Cena":fmt(d.c.sum)+" rsd","Napomena":$("#msg").value||"nema",_subject:"Nova rezervacija – "+P[cur].name+" – "+$("#name").value,_template:"table",_captcha:"false"};
   if(cur==="ps")body["Igrice"]=d.g.join(", ");
-  return fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
+  return fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body),keepalive:true})
    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(String(j.success)!=="true")throw 0});
 }
 function showOk(t,viaMailto){$("#mtxt").textContent=t+(viaMailto?". Potvrdi slanje u mejlu koji se otvorio, da bi nam stigli podaci.":". Javljamo ti se uskoro.");$("#ov").hidden=false}
 $("#f").addEventListener("submit",function(e){
   e.preventDefault();var d=prepare();if(!d)return;
-  var btn=$("#sbtn");btn.disabled=true;
   var t=P[cur].name+" · "+selText()+" · "+days+(days===1?" dan":" dana")+" · "+fmt(d.c.sum)+" rsd";
-  sendMail(d).then(function(){showOk(t,false)}).catch(function(){
-    showOk(t,true);
-    location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Rezervacija – "+P[cur].name+" – "+$("#name").value)+"&body="+encodeURIComponent(message(d.c,d.g));
-  }).then(function(){btn.disabled=false});
+  var subj="Rezervacija – "+P[cur].name+" – "+$("#name").value,mb=message(d.c,d.g);
+  // odmah prikazi potvrdu, slanje ide u pozadini
+  showOk(t,false);
+  sendMail(d).catch(function(){
+    $("#mtxt").textContent=t+". Potvrdi slanje u mejlu koji se otvorio, da bi nam stigli podaci.";
+    location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(mb);
+  });
 });
 $("#mcl").onclick=function(){$("#ov").hidden=true;$("#f").reset();sel=null;updSel();drawCal();$("#pc").textContent="0 izabrano";$("#fnote").textContent=""};
 // biranje proizvoda
