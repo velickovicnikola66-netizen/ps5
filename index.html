@@ -152,6 +152,7 @@ textarea{min-height:100px;resize:vertical}
 .lg{display:flex;gap:16px;margin-top:10px;color:var(--mut);font-size:.8rem}
 .lg s{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;text-decoration:none}
 .lg s.bk{background:rgba(255,107,107,.5)}.lg s.sl{background:var(--c1)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;z-index:60;max-width:calc(100% - 32px);padding:14px 20px;border-radius:14px;background:#ff2e5b;color:#fff;font-weight:700;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:.3s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}.bad{outline:2px solid #ff2e5b;outline-offset:4px;border-radius:18px}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(3,4,10,.75);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
 .mdl{max-width:420px;width:100%;text-align:center;padding:34px 28px;border-radius:28px;background:var(--card);border:1px solid var(--c3);box-shadow:0 0 80px color-mix(in srgb,var(--c3) 45%,transparent);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 .mdl h3{font-size:1.6rem;margin:14px 0 8px}.mdl p{color:var(--mut);margin:0 0 22px}
@@ -179,7 +180,7 @@ footer{position:relative;z-index:1;padding:40px 0 60px;border-top:1px solid var(
       <span class="tag"><i class="dot"></i><span id="tagt"></span></span>
       <h1 id="h1"></h1>
       <p class="lead" id="lead"></p>
-      <div class="cta"><a href="#cena" class="btn hot2">Izračunaj cenu</a><a href="#kontakt" class="btn hot1">Rezerviši →</a></div>
+      <div class="cta"><a href="#kontakt" class="btn hot1">Rezerviši →</a></div>
       <div class="stats" id="stats"></div>
     </div>
     <div class="stage" id="stage"></div>
@@ -197,41 +198,38 @@ footer{position:relative;z-index:1;padding:40px 0 60px;border-top:1px solid var(
   <div class="bento" id="bento"></div>
 </div></section>
 
-<section class="sec" id="cena"><div class="wrap">
-  <div class="kick rv">Cena</div><h2 class="rv">Sam složi svoj paket</h2>
-  <div class="calc rv">
+<section class="sec" id="kontakt" style="background:var(--bg2)"><span id="cena"></span><div class="wrap">
+  <div class="kick rv">Cena i rezervacija</div><h2 class="rv">Složi paket i rezerviši</h2>
+  <div class="cta rv" style="margin-top:-14px"><a class="btn" href="tel:+381644811386">Pozovi nas</a><a class="btn ghost" href="https://wa.me/381644811386" target="_blank" rel="noopener">Poruka na WhatsApp / Viber</a></div>
+  <form class="calc rv" id="f">
     <div class="panel">
       <b>Broj dana</b>
       <div class="days" id="days"></div>
       <div id="opts"></div>
+      <div style="height:1px;background:var(--line);margin:26px 0"></div>
+      <div style="display:grid;gap:14px">
+        <div class="row"><input type="text" id="name" placeholder="Ime" required><input type="tel" id="tel" placeholder="Broj telefona" required></div>
+        <div class="pl">Izaberi datum <small id="dsel">nije izabran</small></div>
+        <div class="cal" id="cal"></div>
+        <small class="note" id="dnote"></small>
+        <input type="text" id="addr" placeholder="Adresa / blok / soba u Studenjaku *" required>
+        <div id="pickbox"><div class="pl" style="margin-bottom:8px">Izaberi igrice <small id="pc">0 izabrano</small></div><div class="pick" id="pick"></div></div>
+        <textarea id="msg" placeholder="Koliko vas je i da li imate dodatne želje?"></textarea>
+      </div>
     </div>
-    <div class="panel total">
+    <div class="panel total" style="align-self:start;position:sticky;top:90px">
       <span class="note">Ukupno</span>
       <div id="oldrow" hidden style="color:var(--mut)"><s id="old"></s> rsd <span class="save" id="save"></span></div>
       <div class="price"><span id="sum">0</span> <small style="font-size:1.2rem">rsd</small></div>
       <p id="sumNote"></p>
-      <a href="#kontakt" class="btn" style="justify-content:center">Pošalji upit</a>
+      <button class="btn" id="sbtn" type="submit" style="justify-content:center">Pošalji rezervaciju</button>
+      <span class="note" id="fnote" style="margin-top:12px;display:block;font-weight:700"></span>
     </div>
-  </div>
-</div></section>
-
-<section class="sec" id="kontakt" style="background:var(--bg2)"><div class="wrap" style="max-width:720px">
-  <div class="kick rv">Kontakt</div><h2 class="rv">Rezerviši svoj termin</h2>
-  <div class="cta rv" style="margin-top:-14px"><a class="btn" href="tel:+381644811386">Pozovi nas</a><a class="btn ghost" href="https://wa.me/381644811386" target="_blank" rel="noopener">Poruka na WhatsApp / Viber</a></div>
-  <form class="rv" id="f">
-    <div class="row"><input type="text" id="name" placeholder="Ime" required><input type="tel" id="tel" placeholder="Broj telefona" required></div>
-    <div class="pl">Izaberi datum <small id="dsel">nije izabran</small></div>
-    <div class="cal" id="cal"></div>
-    <small class="note" id="dnote"></small>
-    <input type="text" id="addr" placeholder="Adresa / blok / soba u Studenjaku *" required>
-    <div id="pickbox"><div class="pl" style="margin-bottom:8px">Izaberi igrice <small id="pc">0 izabrano</small></div><div class="pick" id="pick"></div></div>
-    <textarea id="msg" placeholder="Koliko vas je i da li imate dodatne želje?"></textarea>
-    <button class="btn" id="sbtn" type="submit" style="justify-content:center">Pošalji rezervaciju</button>
-    <span class="note" id="fnote"></span>
   </form>
 </div></section>
 </div>
 
+<div class="toast" id="toast" role="alert"></div>
 <div class="ov" id="ov" hidden><div class="mdl"><div class="ok">✓</div><h3>Uspešno ste rezervisali!</h3><p id="mtxt"></p><button class="btn" id="mcl" type="button" style="justify-content:center">Zatvori</button></div></div>
 
 <footer><div class="wrap">PS5 Stud · PS5, projektor i TV · Novi Beograd<br><a href="tel:+381644811386">Pozovi nas</a> · <a href="mailto:igorterzzic16@gmail.com">igorterzzic16@gmail.com</a></div></footer>
@@ -260,12 +258,12 @@ var P={
   days:[1,2,3],price:{1:1000,2:1750,3:2500},old:{1:1000,2:2000,3:3000},blocked:true,
   h2:"Veliki ekran bez gužve",
   cards:[["hot w2","📽️","Projektor za bioskop u sobi","Zid postaje platno. Odlično za filmske večeri, utakmice sa ekipom i gejming na velikom ekranu."],["","🚚","Dostava i montaža","Donosimo, postavljamo i pokupimo."],["","🔌","Spojimo šta želiš","PS5, laptop ili telefon."],["w2","🍿","Filmovi, serije, utakmice","Napravi svoj mali bioskop za cenu čaše pića."],["w2","📅","Petak i vikend zauzeti","Projektor je petkom, subotom i nedeljom uvek zauzet. Slobodan je od ponedeljka do četvrtka."]]},
- tv:{name:"TV",tag:"Trenutno nedostupno",h:"Veliki ekran ",em:"za svaku žurku.",
+ tv:{name:"TV",tag:"Pon–Čet slobodan · Dostava u Studenjak",h:"Veliki ekran ",em:"za svaku žurku.",
   lead:"Iznajmi TV za utakmicu, film ili gejming. Donesemo, namestimo i pokupimo kad završiš.",
-  stats:[["Nedostupan","trenutno"],["1 dan","minimalan najam"],["0","muke oko montaže"]],track:["Utakmice","Serije","Filmovi","Gejming","YouTube","Žurke"],
-  days:[1,2,3],price:{1:1500,2:2750,3:4000},old:{1:1500,2:3000,3:4500},blocked:true,off:true,
+  stats:[["Pon–Čet","dani kad je slobodan"],["1 dan","minimalan najam"],["0","muke oko montaže"]],track:["Utakmice","Serije","Filmovi","Gejming","YouTube","Žurke"],
+  days:[1,2,3],price:{1:1500,2:2750,3:4000},old:{1:1500,2:3000,3:4500},blocked:true,
   h2:"Ekran za svaku priliku",
-  cards:[["hot w2","📺","TV za sobu ili žurku","Veliki ekran za utakmice, filmove i gejming. Samo uključiš i uživaš."],["","🚚","Dostava i montaža","Donosimo, postavljamo i pokupimo."],["","🔌","Spojimo šta želiš","PS5, laptop ili telefon."],["w2","⚽","Utakmice sa ekipom","Okupi društvo i gledaj na velikom ekranu."],["w2","⛔","TV je trenutno nedostupan","Svi termini su zauzeti. Pogledaj PS5 ili projektor, a za TV svrati ponovo uskoro."]]}
+  cards:[["hot w2","📺","TV za sobu ili žurku","Veliki ekran za utakmice, filmove i gejming. Samo uključiš i uživaš."],["","🚚","Dostava i montaža","Donosimo, postavljamo i pokupimo."],["","🔌","Spojimo šta želiš","PS5, laptop ili telefon."],["w2","⚽","Utakmice sa ekipom","Okupi društvo i gledaj na velikom ekranu."],["w2","📅","Petak i vikend zauzeti","TV je petkom, subotom i nedeljom uvek zauzet. Slobodan je od ponedeljka do četvrtka."]]}
 };
 var cur="ps",days=1,sel=null,view=new Date();view=new Date(view.getFullYear(),view.getMonth(),1);
 function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
@@ -275,7 +273,7 @@ function addD(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function dmy(s){var p=s.split("-");return p[2]+"."+p[1]+"."+p[0]}
 var today=iso(new Date()),MN=["Januar","Februar","Mart","April","Maj","Jun","Jul","Avgust","Septembar","Oktobar","Novembar","Decembar"];
 // petak, subota, nedelja su uvek zauzeti za projektor i TV
-function blocked(s){if(P[cur].off)return true;if(!P[cur].blocked)return false;var w=pd(s).getDay();return w===5||w===6||w===0}
+function blocked(s){if(!P[cur].blocked)return false;var w=pd(s).getDay();return w===5||w===6||w===0}
 function rangeOf(s){var o=[],d=pd(s);for(var i=0;i<days;i++)o.push(iso(addD(d,i)));return o}
 function okRange(s){return rangeOf(s).every(function(x){return x>=today&&!blocked(x)})}
 function selText(){if(!sel)return "";var r=rangeOf(sel);return dmy(r[0])+(r.length>1?" do "+dmy(r[r.length-1]):"")}
@@ -310,7 +308,7 @@ function render(k){
    '<label class="opt"><span><input type="radio" name="joy" data-p="850" data-name="4 džojstika">4 džojstika</span><small>+850 rsd</small></label>'+
    '<div style="height:12px"></div><b>Ekran</b><div style="height:12px"></div>'+
    '<label class="opt"><span><input type="radio" name="scr" data-p="0" data-name="" checked>Bez ekrana (imam svoj)</span><small>uključeno</small></label>'+
-   '<label class="opt" style="opacity:.45;cursor:not-allowed;text-decoration:line-through"><span><input type="radio" name="scr" data-p="1500" data-name="TV" disabled>TV</span><small style="text-decoration:none">nedostupno</small></label>'+
+   '<label class="opt"><span><input type="radio" name="scr" data-p="1500" data-name="TV">TV</span><small>+1.500 rsd</small></label>'+
    '<label class="opt"><span><input type="radio" name="scr" data-p="1000" data-name="Projektor">Projektor</span><small>+1.000 rsd</small></label>'+
    '<small class="note">Možeš uzeti samo jedan od ova dva ekrana.</small>':
    '<p class="note">Dostava i montaža su uključene u cenu. '+p.name.charAt(0).toUpperCase()+p.name.slice(1)+' je zauzet petkom, subotom i nedeljom, a slobodan od ponedeljka do četvrtka.</p>';
@@ -319,8 +317,7 @@ function render(k){
   $("#pick").innerHTML=GAMES.map(function(g){return '<label><input type="checkbox" value="'+g+'">'+g+'</label>'}).join("");
   $("#pick").onchange=function(){$("#pc").textContent=$$("#pick input:checked").length+" izabrano"};
   $("#dnote").textContent=p.blocked?"Petak, subota i nedelja su zauzeti. Broj dana biraš gore, kalendar označava toliko dana od izabranog datuma.":"Broj dana biraš gore, kalendar označava toliko dana od izabranog datuma.";
-  $("#fnote").textContent=p.off?"TV je trenutno nedostupan, rezervacija nije moguća.":"";$("#fnote").style.color="";$("#sbtn").disabled=!!p.off;
-  if(p.off)$("#dnote").textContent="TV je trenutno nedostupan, svi termini su zauzeti.";
+  $("#fnote").textContent="";$("#fnote").style.color="";
   updSel();drawCal();calc();
   $("#sum").dataset.v=p.price[days];observe();
 }
@@ -355,11 +352,12 @@ function drawCal(){
 }
 // poruka za WhatsApp / mejl
 function message(c,g){return "Zdravo! Želim da iznajmim "+P[cur].name+".\nIme: "+$("#name").value+"\nTelefon: "+$("#tel").value+"\nAdresa: "+$("#addr").value+"\nDatum: "+selText()+"\nPaket: "+days+" dan(a)"+(c.extras.length?" + "+c.extras.join(", "):"")+" ("+fmt(c.sum)+" rsd)"+(cur==="ps"?"\nIgrice: "+g.join(", "):"")+"\nNapomena: "+$("#msg").value}
+function warn(msg,el){var t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove("on")},4500);if(el){el.classList.add("bad");setTimeout(function(){el.classList.remove("bad")},4500);el.scrollIntoView({behavior:"smooth",block:"center"})}}
 function prepare(){
   var fn=$("#fnote");fn.style.color="#ff9d9d";fn.textContent="";
-  if(!sel){$("#dnote").textContent="Izaberi datum u kalendaru.";$("#cal").scrollIntoView({behavior:"smooth",block:"center"});return null}
+  if(!sel){$("#dnote").textContent="Izaberi datum u kalendaru.";fn.textContent="Izaberi datum u kalendaru.";warn("Izaberi datum u kalendaru.",$("#cal"));return null}
   var g=$$("#pick input:checked").map(function(i){return i.value});
-  if(cur==="ps"&&!g.length){fn.textContent="Izaberi bar jednu igricu.";$("#pick").scrollIntoView({behavior:"smooth",block:"center"});return null}
+  if(cur==="ps"&&!g.length){fn.textContent="Izaberi bar jednu igricu.";warn("Izaberi bar jednu igricu.",$("#pick"));return null}
   return {c:calc(),g:g};
 }
 // Slanje na mejl: ime, telefon, adresa, koliko dugo, datum iz kalendara i igrice
@@ -371,16 +369,23 @@ function sendMail(d){
 }
 function showOk(t,viaMailto){$("#mtxt").textContent=t+(viaMailto?". Potvrdi slanje u mejlu koji se otvorio, da bi nam stigli podaci.":". Javljamo ti se uskoro.");$("#ov").hidden=false}
 $("#f").addEventListener("focusin",function(){if(window._w)return;window._w=1;try{fetch("https://formsubmit.co/favicon.ico",{mode:"no-cors",cache:"force-cache"})}catch(e){}},{once:true});
-$("#f").addEventListener("submit",function(e){
-  e.preventDefault();var d=prepare();if(!d)return;
+function doSend(){
+  var f=$("#f"),bad=$$("#f [required]").filter(function(i){return !i.value.trim()})[0];
+  if(bad){warn("Popuni polje: "+(bad.placeholder||"").replace(" *",""),bad);bad.focus({preventScroll:true});return}
+  var d=prepare();if(!d)return;
   var t=P[cur].name+" · "+selText()+" · "+days+(days===1?" dan":" dana")+" · "+fmt(d.c.sum)+" rsd";
   var subj="Rezervacija – "+P[cur].name+" – "+$("#name").value,mb=message(d.c,d.g);
   // 1) automatsko obavestenje na mejl u pozadini, 2) otvara mejl sa popunjenim podacima
-  sendMail(d).catch(function(){});
-  showOk(t,true);
-  location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(mb);
-});
-$("#mcl").onclick=function(){var w=$("#wa");if(w)w.remove();$("#ov").hidden=true;$("#f").reset();sel=null;updSel();drawCal();$("#pc").textContent="0 izabrano";$("#fnote").textContent=""};
+  var btn=$("#sbtn");if(btn.disabled)return;btn.disabled=true;var lbl=btn.textContent;btn.textContent="Šaljem...";
+  var done=false,to=new Promise(function(_,rj){setTimeout(function(){rj(0)},9000)});
+  Promise.race([sendMail(d),to]).then(function(){done=true;showOk(t,false)},function(){
+    // automatsko slanje nije uspelo: otvaramo mejl sa popunjenim podacima kao rezervu
+    showOk(t,true);location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(mb);
+  }).then(function(){btn.disabled=false;btn.textContent=lbl});
+}
+$("#f").addEventListener("submit",function(e){e.preventDefault();doSend()});
+$("#sbtn").addEventListener("click",function(e){e.preventDefault();doSend()});
+$("#mcl").onclick=function(){var w=$("#wa");if(w)w.remove();$("#ov").hidden=true;$("#f").reset();sel=null;updSel();drawCal();calc();$("#pc").textContent="0 izabrano";$("#fnote").textContent=""};
 // biranje proizvoda
 function go(k,fromHash){
   if(!P[k])k="ps";if(k===cur&&$("#h1").innerHTML)return;
