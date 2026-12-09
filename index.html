@@ -260,12 +260,12 @@ var P={
   days:[1,2,3],price:{1:1000,2:1750,3:2500},old:{1:1000,2:2000,3:3000},blocked:true,
   h2:"Veliki ekran bez gužve",
   cards:[["hot w2","📽️","Projektor za bioskop u sobi","Zid postaje platno. Odlično za filmske večeri, utakmice sa ekipom i gejming na velikom ekranu."],["","🚚","Dostava i montaža","Donosimo, postavljamo i pokupimo."],["","🔌","Spojimo šta želiš","PS5, laptop ili telefon."],["w2","🍿","Filmovi, serije, utakmice","Napravi svoj mali bioskop za cenu čaše pića."],["w2","📅","Petak i vikend zauzeti","Projektor je petkom, subotom i nedeljom uvek zauzet. Slobodan je od ponedeljka do četvrtka."]]},
- tv:{name:"TV",tag:"Pon–Čet slobodan · Dostava u Studenjak",h:"Veliki ekran ",em:"za svaku žurku.",
+ tv:{name:"TV",tag:"Trenutno nedostupno",h:"Veliki ekran ",em:"za svaku žurku.",
   lead:"Iznajmi TV za utakmicu, film ili gejming. Donesemo, namestimo i pokupimo kad završiš.",
-  stats:[["Pon–Čet","dani kad je slobodan"],["1 dan","minimalan najam"],["0","muke oko montaže"]],track:["Utakmice","Serije","Filmovi","Gejming","YouTube","Žurke"],
-  days:[1,2,3],price:{1:1500,2:2750,3:4000},old:{1:1500,2:3000,3:4500},blocked:true,
+  stats:[["Nedostupan","trenutno"],["1 dan","minimalan najam"],["0","muke oko montaže"]],track:["Utakmice","Serije","Filmovi","Gejming","YouTube","Žurke"],
+  days:[1,2,3],price:{1:1500,2:2750,3:4000},old:{1:1500,2:3000,3:4500},blocked:true,off:true,
   h2:"Ekran za svaku priliku",
-  cards:[["hot w2","📺","TV za sobu ili žurku","Veliki ekran za utakmice, filmove i gejming. Samo uključiš i uživaš."],["","🚚","Dostava i montaža","Donosimo, postavljamo i pokupimo."],["","🔌","Spojimo šta želiš","PS5, laptop ili telefon."],["w2","⚽","Utakmice sa ekipom","Okupi društvo i gledaj na velikom ekranu."],["w2","📅","Petak i vikend zauzeti","TV je petkom, subotom i nedeljom uvek zauzet. Slobodan je od ponedeljka do četvrtka."]]}
+  cards:[["hot w2","📺","TV za sobu ili žurku","Veliki ekran za utakmice, filmove i gejming. Samo uključiš i uživaš."],["","🚚","Dostava i montaža","Donosimo, postavljamo i pokupimo."],["","🔌","Spojimo šta želiš","PS5, laptop ili telefon."],["w2","⚽","Utakmice sa ekipom","Okupi društvo i gledaj na velikom ekranu."],["w2","⛔","TV je trenutno nedostupan","Svi termini su zauzeti. Pogledaj PS5 ili projektor, a za TV svrati ponovo uskoro."]]}
 };
 var cur="ps",days=1,sel=null,view=new Date();view=new Date(view.getFullYear(),view.getMonth(),1);
 function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
@@ -275,7 +275,7 @@ function addD(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function dmy(s){var p=s.split("-");return p[2]+"."+p[1]+"."+p[0]}
 var today=iso(new Date()),MN=["Januar","Februar","Mart","April","Maj","Jun","Jul","Avgust","Septembar","Oktobar","Novembar","Decembar"];
 // petak, subota, nedelja su uvek zauzeti za projektor i TV
-function blocked(s){if(!P[cur].blocked)return false;var w=pd(s).getDay();return w===5||w===6||w===0}
+function blocked(s){if(P[cur].off)return true;if(!P[cur].blocked)return false;var w=pd(s).getDay();return w===5||w===6||w===0}
 function rangeOf(s){var o=[],d=pd(s);for(var i=0;i<days;i++)o.push(iso(addD(d,i)));return o}
 function okRange(s){return rangeOf(s).every(function(x){return x>=today&&!blocked(x)})}
 function selText(){if(!sel)return "";var r=rangeOf(sel);return dmy(r[0])+(r.length>1?" do "+dmy(r[r.length-1]):"")}
@@ -310,7 +310,7 @@ function render(k){
    '<label class="opt"><span><input type="radio" name="joy" data-p="850" data-name="4 džojstika">4 džojstika</span><small>+850 rsd</small></label>'+
    '<div style="height:12px"></div><b>Ekran</b><div style="height:12px"></div>'+
    '<label class="opt"><span><input type="radio" name="scr" data-p="0" data-name="" checked>Bez ekrana (imam svoj)</span><small>uključeno</small></label>'+
-   '<label class="opt"><span><input type="radio" name="scr" data-p="1500" data-name="TV">TV</span><small>+1.500 rsd</small></label>'+
+   '<label class="opt" style="opacity:.45;cursor:not-allowed;text-decoration:line-through"><span><input type="radio" name="scr" data-p="1500" data-name="TV" disabled>TV</span><small style="text-decoration:none">nedostupno</small></label>'+
    '<label class="opt"><span><input type="radio" name="scr" data-p="1000" data-name="Projektor">Projektor</span><small>+1.000 rsd</small></label>'+
    '<small class="note">Možeš uzeti samo jedan od ova dva ekrana.</small>':
    '<p class="note">Dostava i montaža su uključene u cenu. '+p.name.charAt(0).toUpperCase()+p.name.slice(1)+' je zauzet petkom, subotom i nedeljom, a slobodan od ponedeljka do četvrtka.</p>';
@@ -319,7 +319,8 @@ function render(k){
   $("#pick").innerHTML=GAMES.map(function(g){return '<label><input type="checkbox" value="'+g+'">'+g+'</label>'}).join("");
   $("#pick").onchange=function(){$("#pc").textContent=$$("#pick input:checked").length+" izabrano"};
   $("#dnote").textContent=p.blocked?"Petak, subota i nedelja su zauzeti. Broj dana biraš gore, kalendar označava toliko dana od izabranog datuma.":"Broj dana biraš gore, kalendar označava toliko dana od izabranog datuma.";
-  $("#fnote").textContent="";$("#fnote").style.color="";
+  $("#fnote").textContent=p.off?"TV je trenutno nedostupan, rezervacija nije moguća.":"";$("#fnote").style.color="";$("#sbtn").disabled=!!p.off;
+  if(p.off)$("#dnote").textContent="TV je trenutno nedostupan, svi termini su zauzeti.";
   updSel();drawCal();calc();
   $("#sum").dataset.v=p.price[days];observe();
 }
