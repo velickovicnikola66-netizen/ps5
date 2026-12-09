@@ -374,14 +374,10 @@ $("#f").addEventListener("submit",function(e){
   e.preventDefault();var d=prepare();if(!d)return;
   var t=P[cur].name+" · "+selText()+" · "+days+(days===1?" dan":" dana")+" · "+fmt(d.c.sum)+" rsd";
   var subj="Rezervacija – "+P[cur].name+" – "+$("#name").value,mb=message(d.c,d.g);
-  // odmah prikazi potvrdu, slanje ide u pozadini
-  showOk(t,false);
-  sendMail(d).catch(function(){
-    // mejl servis nije uspeo: odmah nudi WhatsApp umesto sporog otvaranja mejl aplikacije
-    $("#mtxt").textContent=t+". Mejl nije prošao, pritisni dugme ispod da nam pošalješ rezervaciju na WhatsApp.";
-    var w=$("#wa");if(!w){w=document.createElement("a");w.id="wa";w.className="btn hot1";w.target="_blank";w.rel="noopener";w.style.cssText="justify-content:center;margin-bottom:10px";w.textContent="Pošalji na WhatsApp";$("#mcl").parentNode.insertBefore(w,$("#mcl"))}
-    w.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(mb);
-  });
+  // 1) automatsko obavestenje na mejl u pozadini, 2) otvara mejl sa popunjenim podacima
+  sendMail(d).catch(function(){});
+  showOk(t,true);
+  location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(mb);
 });
 $("#mcl").onclick=function(){var w=$("#wa");if(w)w.remove();$("#ov").hidden=true;$("#f").reset();sel=null;updSel();drawCal();$("#pc").textContent="0 izabrano";$("#fnote").textContent=""};
 // biranje proizvoda
