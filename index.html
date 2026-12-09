@@ -6,6 +6,8 @@
 <meta name="claude:search" content="Sajt za iznajmljivanje PlayStation 5, projektora i TV-a u Studentskom gradu (Studenjak) u Novom Beogradu. Biraš proizvod, stranica menja temu i ponudu, kalkulator cene, kalendar i rezervacija preko WhatsAppa. Tamna gejmerska stranica sa animacijama.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://formsubmit.co" crossorigin>
+<link rel="dns-prefetch" href="https://formsubmit.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -361,12 +363,13 @@ function prepare(){
 }
 // Slanje na mejl: ime, telefon, adresa, koliko dugo, datum iz kalendara i igrice
 function sendMail(d){
-  var body={"Proizvod":P[cur].name,"Ime":$("#name").value,"Telefon":$("#tel").value,"Adresa":$("#addr").value,"Koliko dugo":days+(days===1?" dan":" dana"),"Datum":selText(),"Dodaci":d.c.extras.join(", ")||"nema","Cena":fmt(d.c.sum)+" rsd","Napomena":$("#msg").value||"nema",_subject:"Nova rezervacija – "+P[cur].name+" – "+$("#name").value,_template:"table",_captcha:"false"};
+  var body={"Proizvod":P[cur].name,"Ime":$("#name").value,"Telefon":$("#tel").value,"Adresa":$("#addr").value,"Koliko dugo":days+(days===1?" dan":" dana"),"Datum":selText(),"Dodaci":d.c.extras.join(", ")||"nema","Cena":fmt(d.c.sum)+" rsd","Napomena":$("#msg").value||"nema",_subject:"Nova rezervacija – "+P[cur].name+" – "+$("#name").value,_captcha:"false"};
   if(cur==="ps")body["Igrice"]=d.g.join(", ");
   return fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body),keepalive:true})
    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(String(j.success)!=="true")throw 0});
 }
 function showOk(t,viaMailto){$("#mtxt").textContent=t+(viaMailto?". Potvrdi slanje u mejlu koji se otvorio, da bi nam stigli podaci.":". Javljamo ti se uskoro.");$("#ov").hidden=false}
+$("#f").addEventListener("focusin",function(){if(window._w)return;window._w=1;try{fetch("https://formsubmit.co/favicon.ico",{mode:"no-cors",cache:"force-cache"})}catch(e){}},{once:true});
 $("#f").addEventListener("submit",function(e){
   e.preventDefault();var d=prepare();if(!d)return;
   var t=P[cur].name+" · "+selText()+" · "+days+(days===1?" dan":" dana")+" · "+fmt(d.c.sum)+" rsd";
