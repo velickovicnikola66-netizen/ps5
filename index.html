@@ -120,6 +120,7 @@ h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;margin:10px 0 40px}
 .opt:has(input:checked){border-color:var(--c2);background:color-mix(in srgb,var(--c2) 10%,transparent)}
 .opt input{accent-color:var(--c2);width:18px;height:18px;margin-right:10px}
 .opt small{color:var(--mut)}
+.opt.off{opacity:.45;cursor:not-allowed}.opt.off span{text-decoration:line-through}
 .total{display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c3) 30%,#0a0a1a),color-mix(in srgb,var(--c2) 25%,#0a0a1a));border-color:var(--c3)}
 .price{font:800 3.6rem Sora,sans-serif;margin:8px 0;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .total p{color:var(--mut);margin:0 0 18px}
@@ -328,7 +329,7 @@ function render(k){
    '<label class="opt"><span><input type="radio" name="joy" data-p="850" data-name="4 džojstika">4 džojstika</span><small>+850 rsd</small></label>'+
    '<div style="height:12px"></div><b>Ekran</b><div style="height:12px"></div>'+
    '<label class="opt"><span><input type="radio" name="scr" data-p="0" data-name="" checked>Bez ekrana (imam svoj)</span><small>uključeno</small></label>'+
-   '<label class="opt"><span><input type="radio" name="scr" data-p="1500" data-name="TV">TV</span><small>+1.500 rsd</small></label>'+
+   '<label class="opt'+(TV_ZAUZET?' off':'')+'"><span><input type="radio" name="scr" data-p="1500" data-name="TV"'+(TV_ZAUZET?' disabled':'')+'>TV</span><small>'+(TV_ZAUZET?'nedostupno':'+1.500 rsd')+'</small></label>'+
    '<label class="opt"><span><input type="radio" name="scr" data-p="1000" data-name="Projektor">Projektor</span><small>+1.000 rsd</small></label>'+
    '<small class="note">Možeš uzeti samo jedan od ova dva ekrana.</small>':
    '<p class="note">Dostava i montaža su uključene u cenu. '+p.name.charAt(0).toUpperCase()+p.name.slice(1)+' je zauzet petkom, subotom i nedeljom, a slobodan od ponedeljka do četvrtka.</p>';
